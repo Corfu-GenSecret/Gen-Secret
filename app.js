@@ -1,4 +1,4 @@
-/* Articles and site details live in content.js; interface wording lives in UI_TEXT. */
+/* Articles and site details  */
 (function () {
     'use strict';
 
@@ -185,7 +185,7 @@
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
     const ISSUES = window.ISSUES || [];
-    // The current issue is the newest one that is already out (not `upcoming`).
+    
     const PUBLISHED = ISSUES.filter(i => !i.upcoming);
     const CURRENT = PUBLISHED[0] || ISSUES[0] || {};
     const UPCOMING = ISSUES.find(i => i.upcoming);
@@ -257,8 +257,7 @@
         }
 
         const briefs = ARTICLES.filter(a => a !== LEAD).slice(0, 5);
-        // With only one other article the sidebar looks empty, so hide it
-        // and let the lead article use the full width.
+     
         const solo = briefs.length < 2;
         $('.briefs').hidden = solo;
         $('.front').classList.toggle('is-solo', solo);
@@ -274,9 +273,7 @@
         renderColumnists();
     }
 
-    /* "In this issue". On the home cover: only sections that have articles.
-       On the issue's own page (showAll): every section, and the ones without
-       articles yet are marked "coming soon". */
+   
     function contentsHTML(issue, linkFor, showAll) {
         const list = issueArticles(issue);
         return Object.keys(TOPICS).map(k => {
@@ -542,8 +539,7 @@
         $$('[data-site="name"], .wordmark, .header-logo, .footer-wordmark').forEach(el => { el.textContent = SITE.name; });
         $$('[data-site="issue"]').forEach(el => { el.textContent = L(CURRENT.name); el.hidden = !L(CURRENT.name); });
         $$('[data-lang-block]').forEach(el => { el.hidden = el.dataset.langBlock !== lang; });
-        // Headings that exist in both languages: only the visible one gets the id,
-        // so links like privacy.html#cookies work in either language.
+      
         $$('[data-anchor]').forEach(el => {
             if (el.closest('[hidden]')) el.removeAttribute('id'); else el.id = el.dataset.anchor;
         });
@@ -655,7 +651,7 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (form.elements._honey && form.elements._honey.value) return; // honeypot field: only bots fill it
+            if (form.elements._honey && form.elements._honey.value) return; // honeypot field
 
             const email = input.value.trim();
             if (!isValid(email)) {
