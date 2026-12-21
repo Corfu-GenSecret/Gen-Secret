@@ -1,20 +1,17 @@
 /* ==========================================================================
    GEN SECRET — CONTENT FILE
-   This is the only file you need to edit to run the site day to day.
    - SITE        : name, email (newsletter + contact), address, social links
    - ISSUES      : every issue of the magazine, with its cover (newest first)
    - TOPICS      : the magazine's sections, used to file and filter articles
    - COLUMNISTS  : the people shown in "The team" section
-   - ARTICLES    : every article on the site (newest first is easiest)
+   - ARTICLES    : every article on the site (newest first)
    ========================================================================== */
 
 window.SITE = {
     name: "Gen Secret",
 
-    // Every "Contact" link and every newsletter sign-up goes to this address.
-    // The first sign-up sends you a one-time confirmation email from FormSubmit;
-    // click it and sign-ups start arriving.
-    email: "maurozoumispanagiotis@gmail.com",
+  
+    email: "maurozoumispanagiotis@proton.me",
 
     address: {
         en: "1st General Lyceum of Corfu",
