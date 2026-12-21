@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Secret</title>
+    <meta name="description" content="Gen Secret: the student magazine of the 1st General Lyceum of Corfu.">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="images/cover.jpg">
+
+    <!-- Link previews (Viber, Messenger, Facebook, Instagram DMs …).
+         Once the site is online, replace the image path with the full address,
+         e.g. https://your-site.netlify.app/images/cover.jpg -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gen Secret">
+    <meta property="og:title" content="Gen Secret">
+    <meta property="og:description" content="Το μαθητικό περιοδικό του 1ου ΓΕΛ Κέρκυρας.">
+    <meta property="og:image" content="images/cover.jpg">
+    <meta property="og:locale" content="el_GR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="header-logo">Gen Secret</a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="index.html#latest" data-i18n="nav_articles">Articles</a></li>
+                    <li><a href="issues.html" data-i18n="nav_issues">Issues</a></li>
+                    <li><a href="index.html#columnists" data-i18n="nav_columnists">The team</a></li>
+                    <li><a href="#footer" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="controls">
+                <button id="language-toggle" class="control" type="button">ΕΛ</button>
+                <button id="theme-toggle" class="control" type="button">Dark</button>
+                <button id="menu-toggle" class="control menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu" aria-label="Menu">
+                    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="cover" id="cover" aria-label="Cover">
+            <div class="container cover-inner">
+                <div class="cover-head">
+                    <p class="cover-wordmark"><span>Gen</span> <em>Secret</em></p>
+                    <p class="cover-tagline" data-i18n="tagline">The student magazine of the 1st General Lyceum of Corfu</p>
+                    <p class="cover-issue" data-site="issue"></p>
+                </div>
+
+                <figure class="cover-photo" id="cover-photo">
+                    <img id="cover-img" src="images/cover.jpg" alt="" width="1200" height="2132" fetchpriority="high" decoding="async">
+                    <figcaption class="cover-credit" id="cover-credit" hidden></figcaption>
+                </figure>
+
+                <nav class="cover-contents" aria-labelledby="contents-title">
+                    <h2 class="section-label" id="contents-title" data-i18n="contents_title">In this issue</h2>
+                    <ol id="contents"></ol>
+                    <p class="contents-links">
+                        <a class="text-link" id="next-issue" href="issues.html" data-i18n="next_issue_link" hidden>What's coming in the next issue →</a>
+                        <a class="text-link" id="older-issues" href="issues.html" data-i18n="older_issues" hidden>Older issues →</a>
+                    </p>
+                </nav>
+            </div>
+        </section>
+
+        <section class="container front" aria-label="Front page">
+            <div class="lead" id="lead"></div>
+            <aside class="briefs" aria-labelledby="briefs-title">
+                <h2 class="section-label" id="briefs-title" data-i18n="headlines_title">Latest headlines</h2>
+                <ol id="briefs"></ol>
+            </aside>
+        </section>
+
+        <section class="container section" id="latest">
+            <div class="section-head">
+                <h2 data-i18n="latest_title">Latest articles</h2>
+                <div class="filters" id="filters" role="group"></div>
+            </div>
+            <div class="story-grid" id="story-grid"></div>
+            <div class="more-wrap">
+                <button type="button" id="load-more" class="button-quiet" hidden>More stories</button>
+            </div>
+        </section>
+
+        <section class="container section" id="columnists">
+            <div class="section-head">
+                <h2 data-i18n="columnists_title">The team</h2>
+            </div>
+            <div class="columnists" id="columnist-list"></div>
+        </section>
+
+        <section class="newsletter" id="newsletter">
+            <div class="container newsletter-inner">
+                <div>
+                    <h2 data-i18n="newsletter_title">The Gen Secret newsletter</h2>
+                    <p data-i18n="newsletter_text">We'll email you when a new issue is out. That's all.</p>
+                </div>
+                <form id="newsletter-form" novalidate>
+                    <label for="email" class="visually-hidden" data-i18n="email_label">Email address</label>
+                    <div class="field-row">
+                        <input type="email" id="email" name="email" autocomplete="email" required data-i18n-placeholder="email_placeholder" placeholder="Your email address">
+                        <button type="submit" class="button" data-i18n="subscribe">Subscribe</button>
+                    </div>
+                    <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                    <p class="form-note"><a href="privacy.html#newsletter" data-i18n="newsletter_privacy">How we use your email</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-wordmark">Gen Secret</a>
+                <p data-i18n="tagline">The student magazine of the 1st General Lyceum of Corfu</p>
+            </div>
+            <div>
+                <h3 data-i18n="footer_sections">Sections</h3>
+                <ul>
+                    <li><a href="index.html#latest" data-i18n="nav_articles">Articles</a></li>
+                    <li><a href="issues.html" data-i18n="nav_issues">Issues</a></li>
+                    <li><a href="index.html#columnists" data-i18n="nav_columnists">The team</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="footer_legal">Legal</h3>
+                <ul>
+                    <li><a href="privacy.html#privacy" data-i18n="privacy">Privacy policy</a></li>
+                    <li><a href="privacy.html#cookies" data-i18n="cookies">Cookies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="footer_contact">Contact</h3>
+                <p data-site="address"></p>
+                <p><a data-site="email" href="#"></a></p>
+                <ul class="social" id="social-links"></ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span data-site="year"></span> <span data-site="name">Gen Secret</span>.</span>
+            <a href="#top" data-i18n="back_to_top">Back to top</a>
+        </div>
+    </footer>
+
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
